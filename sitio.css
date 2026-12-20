@@ -231,3 +231,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .mosaico-osc .losa.principal p:not(.etq){max-width:60ch;font-size:var(--text-lead);color:var(--color-on-ink)}
 .mosaico-osc .losa.principal .etq{color:var(--color-on-ink)}
 @media(max-width:540px){.mosaico-osc .losa.principal{padding:var(--space-2xl) var(--space-lg)}}
+
+/* Auditoría: enlace para saltar al contenido y áreas táctiles de 44 px */
+.saltar{position:absolute;left:var(--space-md);top:-100px;z-index:calc(var(--z-sticky-nav) + 1);padding:var(--space-sm) var(--space-md);border-radius:var(--radius-card);background:var(--color-ink);color:var(--color-on-ink);font-weight:700}
+.saltar:focus,.saltar:focus-visible{top:var(--space-xs);outline:2px solid var(--color-accent)}
+.marca{min-height:44px}
+.pie-cols ul{gap:0}
+.pie-cols a{display:inline-flex;align-items:center;min-height:44px}
+.pie-bottom a{display:inline-flex;align-items:center;min-height:44px}
