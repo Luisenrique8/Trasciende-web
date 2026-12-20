@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "trasciende-web.vercel.app"
+        }
+      ],
+      "destination": "https://www.trasciendetechnology.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
