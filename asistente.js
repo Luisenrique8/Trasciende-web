@@ -15,7 +15,7 @@
   // ===== Contenido =====
   // Cada nodo: m = mensajes del asistente; o = opciones [texto, destino]. Destino: id de nodo, o {url}, o {wa, tel}.
   var N = {
-    inicio: { m: ["Hola, soy el asistente de Trasciende Technology.", "¿En qué te ayudo?"], o: [
+    inicio: { m: ["Hola, soy Lumi, el asistente de Trasciende Technology.", "¿En qué te ayudo?"], o: [
       ["Quiero una página web", "web"], ["Quiero una app", "app"], ["Software a medida", "software"], ["Conocer GeoNexo", "geonexo"],
       ["Publicar mi app en las tiendas", "tiendas"], ["Soy una empresa grande", "empresa"],
       ["¿Cuánto cuesta?", "precios"], ["Preguntas frecuentes", "faq"], ["Hablar con una persona", "persona"]] },
@@ -136,16 +136,16 @@ html.ast-abierto .arcade,html.ast-abierto .wa-flotante,html.ast-abierto .ast-sal
   var ICO_T = '<svg width="20" height="23" viewBox="0 0 38 43.2" aria-hidden="true"><path fill="#FFFFFF" d="M0 0H26.83L37.96 11.13H24.54V43.2H13.42V11.13H0Z"/><path fill="#F47A20" d="M28.69 0H37.96V9.28Z"/></svg>';
 
   var btn = document.createElement("button");
-  btn.className = "ast-btn"; btn.type = "button"; btn.setAttribute("aria-label", "Abrir el asistente de Trasciende"); btn.setAttribute("aria-expanded", "false");
+  btn.className = "ast-btn"; btn.type = "button"; btn.setAttribute("aria-label", "Abrir a Lumi, el asistente de Trasciende"); btn.setAttribute("aria-expanded", "false");
   btn.innerHTML = ICO_CHAT + '<span class="ast-punto" aria-hidden="true"></span>';
 
   var saludo = document.createElement("div");
   saludo.className = "ast-saludo"; saludo.textContent = "¿Tienes una pregunta? Te ayudo en segundos.";
 
   var panel = document.createElement("div");
-  panel.className = "ast-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Asistente de Trasciende");
+  panel.className = "ast-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Lumi, asistente de Trasciende");
   panel.innerHTML =
-    '<div class="ast-cab"><span class="ast-logo">' + ICO_T + '</span><div><b>Asistente Trasciende</b><small><i></i>Responde al instante</small></div>' +
+    '<div class="ast-cab"><span class="ast-logo">' + ICO_T + '</span><div><b>Lumi · Trasciende</b><small><i></i>Responde al instante</small></div>' +
     '<button class="ast-cerrar" type="button" aria-label="Cerrar el asistente">' + ICO_X + '</button></div>' +
     '<div class="ast-log" aria-live="polite"></div>' +
     '<form class="ast-form" autocomplete="off"><input type="text" name="q" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta" maxlength="300"><button type="submit" aria-label="Enviar">' + ICO_ENV + '</button></form>' +

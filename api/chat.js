@@ -1,10 +1,12 @@
-// Función serverless (Vercel): asistente virtual con IA de Trasciende Technology.
-// La clave de la API vive solo en la variable de entorno ANTHROPIC_API_KEY del servidor.
+// Función serverless (Vercel): Lumi, el asistente virtual con IA de Trasciende Technology.
+// Usa Gemini (plan gratis de Google AI Studio) si existe GEMINI_API_KEY; si no, Anthropic con ANTHROPIC_API_KEY.
+// Las claves viven solo en variables de entorno del servidor.
 // Nunca se envía al navegador. No se guarda el contenido de las conversaciones.
 import Anthropic from "@anthropic-ai/sdk";
 import { SISTEMA } from "./_contexto.js";
 
 const MODELO = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
+const MODELO_GEMINI = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const MAX_MENSAJES = 10;      // turnos que se reenvían como contexto
 const MAX_CARACTERES = 600;   // por mensaje
 const MAX_TOTAL = 4000;       // suma de todos los mensajes
@@ -14,6 +16,7 @@ const VENTANA_MS = 10 * 60 * 1000; // ...cada 10 minutos
 const ORIGENES = [
   /^https:\/\/trasciende-web(-[a-z0-9-]+)?\.vercel\.app$/,
   /^https:\/\/(www\.)?trasciendetechnology\.pe$/,
+  /^https:\/\/(www\.)?trasciendetechnology\.com$/,
   /^http:\/\/localhost(:\d+)?$/,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
 ];
@@ -47,6 +50,37 @@ function validar(body) {
   return out;
 }
 
+function claveGemini() {
+  return String(process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY || "").trim();
+}
+
+// Llama a Gemini por su API REST. Devuelve { texto, rechazo }.
+async function pedirGemini(messages, fetchFn = fetch) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 25000);
+  try {
+    const r = await fetchFn(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(MODELO_GEMINI) + ":generateContent",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": claveGemini() },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: SISTEMA }] },
+          contents: messages.map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+          generationConfig: { maxOutputTokens: 600, temperature: 0.4 },
+        }),
+        signal: ctrl.signal,
+      }
+    );
+    if (!r.ok) { const e = new Error("gemini"); e.status = r.status; throw e; }
+    const d = await r.json();
+    const c = d && d.candidates && d.candidates[0];
+    if ((d && d.promptFeedback && d.promptFeedback.blockReason) || (c && /SAFETY|PROHIBITED|BLOCKLIST/.test(c.finishReason || ""))) return { rechazo: true };
+    const texto = ((c && c.content && c.content.parts) || []).map((p) => p.text || "").join("\n").trim();
+    return { texto };
+  } finally { clearTimeout(t); }
+}
+
 export function crearManejador(crearCliente = () => new Anthropic({ timeout: 25000, maxRetries: 1 })) {
   return async function handler(req, res) {
     const origen = req.headers.origin || "";
@@ -60,7 +94,8 @@ export function crearManejador(crearCliente = () => new Anthropic({ timeout: 250
     }
     if (req.method !== "POST") return res.status(405).json({ error: "metodo" });
     if (!permitido) return res.status(403).json({ error: "origen" });
-    if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: "no_disponible" });
+    const usarGemini = Boolean(claveGemini());
+    if (!usarGemini && !process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: "no_disponible" });
 
     const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "desconocida";
     if (excedeLimite(ip)) return res.status(429).json({ error: "limite" });
@@ -70,7 +105,14 @@ export function crearManejador(crearCliente = () => new Anthropic({ timeout: 250
     const messages = validar(body);
     if (!messages) return res.status(400).json({ error: "mensaje" });
 
+    const RECHAZO = "Esa consulta no la puedo responder. Si quieres, una persona del equipo te atiende por WhatsApp. [[WA]]";
     try {
+      if (usarGemini) {
+        const g = await pedirGemini(messages);
+        if (g.rechazo) return res.status(200).json({ reply: RECHAZO });
+        if (!g.texto) return res.status(502).json({ error: "vacio" });
+        return res.status(200).json({ reply: g.texto.slice(0, 1200) });
+      }
       const r = await crearCliente().messages.create({
         model: MODELO,
         max_tokens: 1500, // incluye el razonamiento interno del modelo
@@ -79,7 +121,7 @@ export function crearManejador(crearCliente = () => new Anthropic({ timeout: 250
         messages,
       });
       if (r.stop_reason === "refusal") {
-        return res.status(200).json({ reply: "Esa consulta no la puedo responder. Si quieres, una persona del equipo te atiende por WhatsApp. [[WA]]" });
+        return res.status(200).json({ reply: RECHAZO });
       }
       const texto = r.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
       if (!texto) return res.status(502).json({ error: "vacio" });
