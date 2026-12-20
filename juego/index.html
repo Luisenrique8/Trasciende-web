@@ -112,11 +112,11 @@ h2{font:700 clamp(30px,5vw,44px)/1.05 var(--display);letter-spacing:-.02em;margi
   <div class="tarjeta">
     <span class="eti"><i></i>MINIJUEGO · TRASCIENDE TECHNOLOGY</span>
     <h1>Trasciende <span>Defense</span></h1>
-    <p class="sub">Los problemas caen sobre los negocios de Cajamarca: sin web, sin RUC, multas de SUNAFIL, apps sin publicar. Dispara soluciones antes de que los alcancen.</p>
+    <p class="sub">Los problemas caen sobre los negocios de Cajamarca: sin web, todo en Excel, apps sin publicar. Dispara soluciones antes de que los alcancen.</p>
     <div class="reglas">
       <div><b>Apunta y dispara</b><span>Toca o haz clic. Mantén presionado para disparar seguido.</span></div>
       <div><b>Resuelve problemas</b><span>Cada uno se convierte en un servicio de Trasciende.</span></div>
-      <div><b>Atrapa mejoras</b><span>Plan Al día repara, el Asistente limpia la pantalla, el café acelera.</span></div>
+      <div><b>Atrapa mejoras</b><span>Soporte continuo repara, el Asistente limpia la pantalla, el café acelera.</span></div>
     </div>
     <div class="top" id="topInicio" hidden><div class="top-cab"><h3 class="top-tit">MEJORES PUNTAJES</h3><div class="tabs" hidden><button type="button" data-p="mes" aria-pressed="true">Este mes</button><button type="button" data-p="todo" aria-pressed="false">Histórico</button></div></div><ol id="listaInicio"></ol></div>
     <button class="boton" id="bJugar" type="button">Empezar a resolver</button><br>
@@ -178,7 +178,7 @@ var A={c:null,mudo:false,
 };
 
 /* ---------- Contenido ---------- */
-var SERV={web:{n:'Páginas web',c:'#5B7CFF',url:'/servicios/paginas-web/'},app:{n:'Apps',c:'#8B6CFF',url:'/servicios/apps-y-plataformas/'},tienda:{n:'Tiendas',c:'#3FB8D6',url:'/servicios/publicacion-en-tiendas/'},tram:{n:'Trámites',c:'#F2B705',url:'/servicios/tramites-para-emprender/'},arr:{n:'Arranque digital',c:'#3FD68A',url:'/servicios/arranque-digital/'},ssoma:{n:'Ruta SSOMA',c:'#FF8A4C',url:'/servicios/ruta-ssoma/'},aldia:{n:'Plan Al día',c:'#9FB4FF',url:'/#precios'}};
+var SERV={web:{n:'Páginas web',c:'#5B7CFF',url:'/servicios/paginas-web/'},app:{n:'Apps',c:'#8B6CFF',url:'/servicios/apps-y-plataformas/'},tienda:{n:'Tiendas',c:'#3FB8D6',url:'/servicios/publicacion-en-tiendas/'},soft:{n:'Software a medida',c:'#F2B705',url:'/#servicios'},aldia:{n:'Soporte continuo',c:'#9FB4FF',url:'/#contacto'}};
 var PROB=[
   {t:'Sin página web',s:'web',v:1,ok:'Web lista'},
   {t:'No me encuentran en Google',s:'web',v:1,ok:'En Google'},
@@ -186,16 +186,14 @@ var PROB=[
   {t:'Pedidos solo por llamada',s:'app',v:2,ok:'App de pedidos'},
   {t:'Clientes sin registro',s:'app',v:2,ok:'Base de datos'},
   {t:'App sin publicar',s:'tienda',v:2,ok:'En Google Play'},
-  {t:'Negocio informal',s:'tram',v:2,ok:'Empresa en SUNARP'},
-  {t:'Marca sin registrar',s:'tram',v:1,ok:'Marca en INDECOPI'},
-  {t:'Sin correo propio',s:'arr',v:1,ok:'Correo con dominio'},
-  {t:'Redes desordenadas',s:'arr',v:1,ok:'Redes conectadas'},
-  {t:'Multa de SUNAFIL',s:'ssoma',v:3,ok:'SST en regla'},
-  {t:'Sin IPERC ni registros',s:'ssoma',v:2,ok:'Documentos SST'},
+  {t:'Todo en hojas de Excel',s:'soft',v:2,ok:'Sistema a medida'},
+  {t:'Inventario a mano',s:'soft',v:2,ok:'Inventario en línea'},
+  {t:'Sistemas que no se hablan',s:'soft',v:3,ok:'Procesos integrados'},
+  {t:'Reportes que tardan días',s:'soft',v:1,ok:'Panel al instante'},
   {t:'Web caída',s:'aldia',v:2,ok:'Web en línea'}
 ];
 var NEG=[{n:'Pastelería',k:'Pastelería',e:'Pedidos en línea',c:'#FF7AB6'},{n:'Artesanías',k:'Artesanías',e:'Catálogo digital',c:'#F2B705'},{n:'Quesos y manjar',k:'Quesería',e:'Tienda virtual',c:'#3FD68A'},{n:'Hotel campestre',k:'Hotel',e:'Reservas',c:'#3FB8D6'}];
-var MEJ=[{k:'aldia',t:'Plan Al día',d:'Repara negocios',c:'#9FB4FF'},{k:'asist',t:'Asistente',d:'Limpia la pantalla',c:'#5B7CFF'},{k:'cafe',t:'Café de Cajamarca',d:'Disparo rápido',c:'#F2B705'}];
+var MEJ=[{k:'aldia',t:'Soporte continuo',d:'Repara negocios',c:'#9FB4FF'},{k:'asist',t:'Asistente',d:'Limpia la pantalla',c:'#5B7CFF'},{k:'cafe',t:'Café de Cajamarca',d:'Disparo rápido',c:'#F2B705'}];
 
 /* ---------- Estado ---------- */
 var st={jugando:false,pausa:false,puntos:0,ola:1,mult:1,res:0,porServ:{},spawn:0,cd:0,cafe:0,sacudir:0,banner:0};
@@ -323,7 +321,7 @@ function chispas(x,y,c,n){if(reducido)n=Math.min(n,6);for(var i=0;i<n;i++){var a
 function texto(t,x,y,c,g){textos.push({t:t,x:x,y:y,c:c,v:1,g:g||false});}
 function aplicarMejora(m){
   A.mejora();
-  if(m.k==='aldia'){negocios.forEach(function(b){if(b.hp>0)b.hp=Math.min(100,b.hp+35);});texto('Plan Al día: negocios reparados',W/2,H*.42,'#9FB4FF',true);}
+  if(m.k==='aldia'){negocios.forEach(function(b){if(b.hp>0)b.hp=Math.min(100,b.hp+35);});texto('Soporte continuo: negocios reparados',W/2,H*.42,'#9FB4FF',true);}
   else if(m.k==='asist'){probs.forEach(function(p){resolver(p,true);});probs=[];texto('Asistente: todo resuelto',W/2,H*.42,'#7C9BFF',true);}
   else {st.cafe=360;texto('Café de Cajamarca: disparo rápido',W/2,H*.42,'#F2B705',true);}
 }
