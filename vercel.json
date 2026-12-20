@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/servicios/tramites-para-emprender", "destination": "/", "permanent": true },
+    { "source": "/servicios/tramites-para-emprender/:path*", "destination": "/", "permanent": true },
+    { "source": "/servicios/arranque-digital", "destination": "/", "permanent": true },
+    { "source": "/servicios/arranque-digital/:path*", "destination": "/", "permanent": true },
+    { "source": "/servicios/ruta-ssoma", "destination": "/", "permanent": true },
+    { "source": "/servicios/ruta-ssoma/:path*", "destination": "/", "permanent": true }
+  ]
+}
