@@ -1,4 +1,4 @@
-// Función serverless (Vercel): Lumi, el asistente virtual con IA de Trasciende Technology.
+// Función serverless (Vercel): el asistente virtual con IA de Trasciende Technology.
 // Usa Gemini (plan gratis de Google AI Studio) si existe GEMINI_API_KEY; si no, Anthropic con ANTHROPIC_API_KEY.
 // Las claves viven solo en variables de entorno del servidor.
 // Nunca se envía al navegador. No se guarda el contenido de las conversaciones.
