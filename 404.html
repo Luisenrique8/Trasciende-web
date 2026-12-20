@@ -149,7 +149,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{
   // 5. Efectos ligados al scroll
   const vivos=[];
   $('.promo .media').forEach(m=>{ m.setAttribute('data-zoom',''); vivos.push({el:m,tipo:m===heroMedia?'hero':'entrada'}); });
-  $('.fotos, .caso-fotos').forEach(c=>{ c.setAttribute('data-prog',''); vivos.push({el:c,tipo:'entrada'}); });
+  $('.fotos').forEach(c=>{ c.setAttribute('data-prog',''); vivos.push({el:c,tipo:'entrada'}); });
   const cap=document.querySelector('#capacidad h2');
   let palabras=[];
   if(cap){ partir(cap); cap.setAttribute('data-fill',''); palabras=$('.pal',cap); vivos.push({el:cap,tipo:'fill'}); }

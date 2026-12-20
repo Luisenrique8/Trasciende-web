@@ -95,7 +95,7 @@
 <section class="promo promo-osc">
   <h2 style="font-size:clamp(28px,4vw,42px)">Las tasas de las tiendas van aparte.</h2>
   <p class="sub">Google Play cobra un pago único por la cuenta de desarrollador y Apple cobra una membresía anual. Te detallamos los montos antes de empezar.</p>
-  <div class="prueba"><img src="/img/cedelo/android-lista1.webp" alt="Cédelo pe en un celular Android" loading="lazy"><p><b>Lo hicimos con Cédelo pe.</b> Publicada en Google Play con cuenta de organización a nombre de Trasciende Technology. La publicación en App Store está en trámite.<br><a class="enlace enlace-claro" href="/#caso" style="font-size:16px;margin-top:10px">Ver el caso</a></p></div>
+  <div class="prueba"><p><b>Lo hicimos con nuestras propias apps.</b> Cédelo pe y ATOM Hábitos están publicadas en Google Play y App Store.<br><a class="enlace enlace-claro" href="/#proyectos" style="font-size:16px;margin-top:10px">Ver nuestros proyectos</a></p></div>
 </section>
 
 <section class="promo" style="padding-bottom:0">
@@ -240,7 +240,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{
   // 5. Efectos ligados al scroll
   const vivos=[];
   $('.promo .media').forEach(m=>{ m.setAttribute('data-zoom',''); vivos.push({el:m,tipo:m===heroMedia?'hero':'entrada'}); });
-  $('.fotos, .caso-fotos').forEach(c=>{ c.setAttribute('data-prog',''); vivos.push({el:c,tipo:'entrada'}); });
+  $('.fotos').forEach(c=>{ c.setAttribute('data-prog',''); vivos.push({el:c,tipo:'entrada'}); });
   const cap=document.querySelector('#capacidad h2');
   let palabras=[];
   if(cap){ partir(cap); cap.setAttribute('data-fill',''); palabras=$('.pal',cap); vivos.push({el:cap,tipo:'fill'}); }
