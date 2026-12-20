@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "trasciende-web.vercel.app"
+        }
+      ],
+      "destination": "https://www.trasciendetechnology.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/servicios/tramites-para-emprender",
       "destination": "/",
       "permanent": true
