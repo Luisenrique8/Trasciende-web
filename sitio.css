@@ -226,4 +226,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:540px){.losa.con-foto .enlace{margin-left:var(--space-lg)}.incluye .losa.con-foto h3,.incluye .losa.con-foto p{padding:0 var(--space-lg)}}
 .fotos.galeria{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-md)}
 @media(max-width:900px){.fotos.galeria{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
-.mosaico-2.mosaico-osc .losa:last-child:nth-child(odd){grid-column:1/-1}
+.mosaico-osc .losa.principal{grid-column:1/-1;padding:var(--space-3xl) var(--space-xl);background:var(--color-ink-2)}
+.mosaico-osc .losa.principal h3{font-size:clamp(2rem,3vw + 1rem,3.25rem);line-height:1.05;letter-spacing:-.03em}
+.mosaico-osc .losa.principal p:not(.etq){max-width:60ch;font-size:var(--text-lead);color:var(--color-on-ink)}
+.mosaico-osc .losa.principal .etq{color:var(--color-on-ink)}
+@media(max-width:540px){.mosaico-osc .losa.principal{padding:var(--space-2xl) var(--space-lg)}}

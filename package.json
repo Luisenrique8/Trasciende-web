@@ -1,0 +1,9 @@
+{
+  "name": "trasciende-web",
+  "private": true,
+  "type": "module",
+  "description": "Sitio estático de Trasciende Technology con una función serverless para el asistente con IA.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  }
+}

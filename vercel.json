@@ -29,21 +29,11 @@
       "source": "/servicios/ruta-ssoma/:path*",
       "destination": "/",
       "permanent": true
-    },
-    {
-      "source": "/servicios/tramites-para-emprender/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/servicios/arranque-digital/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/servicios/ruta-ssoma/",
-      "destination": "/",
-      "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 30
+    }
+  }
 }
