@@ -1,4 +1,4 @@
-/* Asistente guiado de Trasciende Technology (sin IA: respuestas fijas y paso a WhatsApp) */
+/* Asistente de Trasciende Technology: menú guiado + IA (función /api/chat). Si la IA no responde, usa respuestas fijas y el paso a WhatsApp. */
 (function () {
   "use strict";
   if (window.__asistenteTrasciende) return; window.__asistenteTrasciende = true;
@@ -16,7 +16,7 @@
   // Cada nodo: m = mensajes del asistente; o = opciones [texto, destino]. Destino: id de nodo, o {url}, o {wa, tel}.
   var N = {
     inicio: { m: ["Hola, soy el asistente de Trasciende Technology.", "¿En qué te ayudo?"], o: [
-      ["Quiero una página web", "web"], ["Quiero una app", "app"], ["Software a medida", "software"],
+      ["Quiero una página web", "web"], ["Quiero una app", "app"], ["Software a medida", "software"], ["Conocer GeoNexo", "geonexo"],
       ["Publicar mi app en las tiendas", "tiendas"], ["Soy una empresa grande", "empresa"],
       ["¿Cuánto cuesta?", "precios"], ["Preguntas frecuentes", "faq"], ["Hablar con una persona", "persona"]] },
 
@@ -35,9 +35,11 @@
                   "Está publicada en Google Play y App Store. También tenemos ATOM Hábitos, una app de hábitos con coach de IA, y la tienda web Europartes."],
       o: [["Ver nuestros proyectos", { url: inicio("#proyectos") }], ["Cotizar mi app", { wa: "Hola Trasciende, quiero cotizar una app" }], ["Volver al inicio", "inicio"]] },
 
-    software: { m: ["Desarrollamos software a medida: sistemas que se integran con tus procesos, paneles para tu equipo y herramientas internas, con acompañamiento técnico continuo.",
-                    "Primero entendemos cómo trabajas; luego te proponemos el alcance y el plazo por escrito."],
-      o: [["Conversar mi proyecto", { wa: "Hola Trasciende, quiero conversar sobre un software a medida" }], ["Volver al inicio", "inicio"]] },
+    software: { m: ["Desarrollamos software a medida para empresas que necesitan una herramienta propia, como los gemelos digitales: representan en pantalla un lugar, un proceso o un activo real para verlo, analizarlo y decidir mejor.",
+                    "Nuestro proyecto principal en este campo es GeoNexo."],
+      o: [["Conocer GeoNexo", "geonexo"], ["Conversar mi proyecto", { wa: "Hola Trasciende, quiero conversar sobre un software a medida" }], ["Volver al inicio", "inicio"]] },
+    geonexo: { m: ["GeoNexo es nuestro proyecto principal: un software de gemelo digital desarrollado por Trasciende. Está registrado en Indecopi."],
+      o: [["Ver nuestros proyectos", { url: inicio("#proyectos") }], ["Quiero algo así", { wa: "Hola Trasciende, quiero conversar sobre un gemelo digital" }], ["Volver al inicio", "inicio"]] },
 
     tiendas: { m: ["Publicamos tu app en Google Play y App Store: creamos la cuenta de organización a nombre de tu empresa, armamos la ficha con capturas, preparamos la política de privacidad y acompañamos la revisión hasta la aprobación.",
                    "Las tasas de las tiendas van aparte: Google Play cobra un pago único y Apple una membresía anual."],
@@ -68,6 +70,7 @@
 
   // Palabras clave para lo que la persona escribe
   var CLAVES = [
+    [/geonexo|geo nexo|gemelo/i, "geonexo"],
     [/precio|costo|cuesta|cobran|tarifa|cu[aá]nto (vale|sale)|igv/i, "precios"],
     [/play|app ?store|tienda|publicar mi app/i, "tiendas"],
     [/\bapp|aplicaci|plataforma/i, "app"],
@@ -144,7 +147,7 @@
     '<button class="ast-cerrar" type="button" aria-label="Cerrar el asistente">' + ICO_X + '</button></div>' +
     '<div class="ast-log" aria-live="polite"></div>' +
     '<form class="ast-form" autocomplete="off"><input type="text" name="q" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta" maxlength="300"><button type="submit" aria-label="Enviar">' + ICO_ENV + '</button></form>' +
-    '<div class="ast-nota">Asistente automático. Para cotizar te pasamos a WhatsApp.</div>';
+    '<div class="ast-nota">Asistente con IA: puede equivocarse. Para cotizar te pasamos a WhatsApp.</div>';
 
   document.body.appendChild(saludo); document.body.appendChild(panel); document.body.appendChild(btn);
   var wf = document.querySelector(".wa-flotante"); if (wf) wf.style.display = "none";
@@ -191,10 +194,12 @@
     return null;
   }
 
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var q = input.value.trim(); if (!q) return;
-    input.value = ""; burbuja(q, "yo");
+  // ===== IA =====
+  var IA = /^https?:$/.test(location.protocol);   // en archivos locales no hay servidor
+  var hist = [];                                  // turnos de la conversación con IA
+  var ocupado = false;
+
+  function respuestaGuiada(q) {
     var id = entender(q);
     if (id) { ir(id); return; }
     limpiarOps();
@@ -202,6 +207,49 @@
       burbuja("No tengo una respuesta exacta para eso, pero una persona del equipo sí. Te dejo tu pregunta lista para enviarla por WhatsApp.");
       opciones([["Enviar mi pregunta por WhatsApp", { wa: "Hola, tengo una consulta: " + q }], ["Ver los temas", "inicio"]]);
     }, reducido ? 0 : 500);
+  }
+
+  function consultarIA(mensajes) {
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+    return fetch(RAIZ + "api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: mensajes }), signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(t);
+      if (r.status === 503 || r.status === 404) IA = false;      // la IA no está activada en este sitio
+      if (!r.ok) throw new Error("ia");
+      return r.json();
+    }).then(function (j) { if (!j || !j.reply) throw new Error("ia"); return j.reply; });
+  }
+
+  function preguntarIA(q) {
+    ocupado = true; limpiarOps();
+    hist.push({ role: "user", content: q });
+    hist = hist.slice(-10);
+    var e = document.createElement("div"); e.className = "ast-escribe"; e.innerHTML = "<i></i><i></i><i></i>"; log.appendChild(e); bajar();
+    consultarIA(hist).then(function (txt) {
+      e.remove();
+      var quiereWA = /\[\[WA\]\]/.test(txt);
+      var limpio = txt.replace(/\[\[WA\]\]/g, "").replace(/\*\*/g, "").trim();
+      hist.push({ role: "assistant", content: limpio });
+      burbuja(limpio);
+      var ops = [];
+      if (quiereWA) ops.push(["Cotizar por WhatsApp", { wa: "Hola Trasciende, quiero información. Mi consulta: " + q }]);
+      ops.push(["Ver los temas", "inicio"]);
+      opciones(ops);
+    }).catch(function () {
+      e.remove(); hist.pop();
+      respuestaGuiada(q);
+    }).then(function () { ocupado = false; });
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (ocupado) return;
+    var q = input.value.trim(); if (!q) return;
+    input.value = ""; burbuja(q, "yo");
+    if (IA) preguntarIA(q); else respuestaGuiada(q);
   });
 
   function primerNodo() {
