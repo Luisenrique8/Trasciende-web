@@ -55,7 +55,7 @@
     <a class="boton" href="https://wa.me/51971980366?text=Hola%20Trasciende%2C%20quiero%20informaci%C3%B3n%20sobre%20P%C3%A1ginas%20web" target="_blank" rel="noopener">Cotiza por WhatsApp</a>
   </div>
   <div class="media">
-    <img src="/img/pw-quesera.webp" alt="Emprendedora de una tienda de quesos de Cajamarca mostrando la web de su negocio en el celular, en una calle del centro histórico">
+    <img src="/img/pw-quesera.webp" alt="Empresaria saliendo de un edificio moderno de Cajamarca con una tableta en la mano">
   </div>
 </section>
 
@@ -246,7 +246,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{
   // 5. Efectos ligados al scroll
   const vivos=[];
   $('.promo .media').forEach(m=>{ m.setAttribute('data-zoom',''); vivos.push({el:m,tipo:m===heroMedia?'hero':'entrada'}); });
-  $('.fotos, .caso-fotos').forEach(c=>{ c.setAttribute('data-prog',''); vivos.push({el:c,tipo:'entrada'}); });
+  $('.fotos').forEach(c=>{ c.setAttribute('data-prog',''); vivos.push({el:c,tipo:'entrada'}); });
   const cap=document.querySelector('#capacidad h2');
   let palabras=[];
   if(cap){ partir(cap); cap.setAttribute('data-fill',''); palabras=$('.pal',cap); vivos.push({el:cap,tipo:'fill'}); }

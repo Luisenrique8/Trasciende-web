@@ -98,7 +98,7 @@
 <section class="promo promo-osc">
   <h2 style="font-size:clamp(28px,4vw,42px)">Empieza con lo esencial y crece por etapas.</h2>
   <p class="sub">Definimos juntos qué necesita la primera versión para salir a la calle. Lo demás se suma cuando tus usuarios lo piden.</p>
-  <div class="prueba"><img src="/img/cedelo/ios-home1.webp" alt="Cédelo pe en un iPhone" loading="lazy"><p><b>Lo hicimos con Cédelo pe.</b> Una plataforma para donar, vender barato o intercambiar, con chat en tiempo real, acceso con Google y base de datos en la nube. Ya está en Google Play.<br><a class="enlace enlace-claro" href="/#caso" style="font-size:16px;margin-top:10px">Ver el caso</a></p></div>
+  <div class="prueba"><p><b>Lo hicimos con Cédelo pe y ATOM Hábitos.</b> Dos apps propias, publicadas en Google Play y App Store.<br><a class="enlace enlace-claro" href="/#proyectos" style="font-size:16px;margin-top:10px">Ver nuestros proyectos</a></p></div>
 </section>
 
 <section class="promo" style="padding-bottom:0">
@@ -243,7 +243,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{
   // 5. Efectos ligados al scroll
   const vivos=[];
   $('.promo .media').forEach(m=>{ m.setAttribute('data-zoom',''); vivos.push({el:m,tipo:m===heroMedia?'hero':'entrada'}); });
-  $('.fotos, .caso-fotos').forEach(c=>{ c.setAttribute('data-prog',''); vivos.push({el:c,tipo:'entrada'}); });
+  $('.fotos').forEach(c=>{ c.setAttribute('data-prog',''); vivos.push({el:c,tipo:'entrada'}); });
   const cap=document.querySelector('#capacidad h2');
   let palabras=[];
   if(cap){ partir(cap); cap.setAttribute('data-fill',''); palabras=$('.pal',cap); vivos.push({el:cap,tipo:'fill'}); }
