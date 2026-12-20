@@ -239,3 +239,50 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pie-cols ul{gap:0}
 .pie-cols a{display:inline-flex;align-items:center;min-height:44px}
 .pie-bottom a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Proyectos propios, ¿Qué quieres crear? y cotización */
+.propios{background:var(--color-paper-2)}
+.tarjetas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-lg);max-width:1040px;margin:var(--space-2xl) auto 0;text-align:left}
+@media(max-width:760px){.tarjetas{grid-template-columns:minmax(0,1fr)}}
+.tarjeta{background:var(--color-paper);border:var(--rule-hair) solid var(--color-rule);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.tarjeta-img{background:#EDEFF3;aspect-ratio:5/3;display:flex;align-items:center;justify-content:center}
+.tarjeta-img svg{width:100%;height:100%;display:block}
+.tarjeta-cuerpo{padding:var(--space-lg) var(--space-lg) var(--space-xl)}
+.tarjeta-cuerpo .etq{display:flex;align-items:center;gap:var(--space-xs);color:var(--color-muted);font-weight:500}
+.tarjeta-cuerpo h3{margin-top:var(--space-xs);font-size:var(--text-title);font-weight:700}
+.tarjeta-cuerpo p{margin:var(--space-xs) 0 0;color:var(--color-muted);line-height:1.55}
+.tarjeta-enlaces{display:flex;flex-wrap:wrap;gap:var(--space-xs) var(--space-lg);margin-top:var(--space-md)}
+.tarjeta-enlaces a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:2px;text-underline-offset:.22em}
+.insignia{display:inline-block;padding:2px 10px;border-radius:999px;background:#DCE3F5;color:var(--color-ink-2);font-size:var(--text-xs);font-weight:700}
+.crear{text-align:left}
+.crear-cab,.crear-cols{max-width:1040px;margin-inline:auto}
+.crear h2{margin:0;max-width:none}
+.crear p.sub{margin-left:0}
+.crear-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl);margin-top:var(--space-2xl)}
+@media(max-width:760px){.crear-cols{grid-template-columns:minmax(0,1fr)}}
+.crear-cols>div{border-top:var(--rule-hair) solid var(--color-rule);padding-top:var(--space-lg)}
+.crear-cols h3{font-size:var(--text-title);font-weight:700}
+.crear-cols h3 a{color:var(--color-ink);text-decoration:none}
+.crear-cols h3 a:hover{text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:2px;text-underline-offset:.22em}
+.crear-cols p{margin:var(--space-xs) 0 0;color:var(--color-muted);line-height:1.6;max-width:52ch}
+.cotiza{background:var(--color-paper-2);text-align:left}
+.cotiza-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--space-2xl);max-width:1040px;margin-inline:auto;align-items:start}
+@media(max-width:860px){.cotiza-grid{grid-template-columns:minmax(0,1fr)}}
+.cotiza h2{margin:0;max-width:16ch}
+.cotiza p.sub{margin-left:0}
+.cotiza-acciones{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-md);margin-top:var(--space-xl)}
+.cotiza-correo{color:var(--color-ink);font-weight:500;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.cotiza-form{background:var(--color-paper);border:var(--rule-hair) solid var(--color-rule);border-radius:12px;padding:var(--space-xl) var(--space-lg)}
+.cotiza-form h3{font-size:var(--text-xl);font-weight:700;margin:0 0 var(--space-sm)}
+.cotiza-form label{display:block;margin-top:var(--space-md)}
+.cotiza-form label span{display:flex;justify-content:space-between;gap:var(--space-sm);font-weight:600;font-size:var(--text-sm);color:var(--color-ink)}
+.cotiza-form small{font-weight:400;color:var(--color-muted);font-size:var(--text-xs)}
+.cotiza-form input,.cotiza-form textarea{display:block;width:100%;margin-top:6px;min-height:48px;padding:12px 14px;border:var(--rule-hair) solid var(--color-rule);border-radius:10px;background:#fff;color:var(--color-ink);font:inherit;font-size:var(--text-md)}
+.cotiza-form textarea{resize:vertical}
+.cotiza-form :focus-visible{outline:3px solid var(--color-focus);outline-offset:1px}
+.cotiza-form .boton{width:100%;margin-top:var(--space-md)}
+.cotiza-msg{margin:var(--space-sm) 0 0;min-height:1.2em;font-weight:600;font-size:var(--text-sm)}
+.cotiza-msg.ok{color:var(--color-success)}.cotiza-msg.error{color:var(--color-error)}
+.cotiza-nota{margin:var(--space-sm) 0 0;font-size:var(--text-xs);color:var(--color-muted)}
+.cotiza-nota a{color:var(--color-ink)}
+.lr-trampa{position:absolute;left:-9999px;width:1px;height:1px}

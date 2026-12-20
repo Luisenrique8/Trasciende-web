@@ -59,6 +59,9 @@
     },
     "api/reclamo.js": {
       "maxDuration": 15
+    },
+    "api/idea.js": {
+      "maxDuration": 15
     }
   },
   "headers": [
