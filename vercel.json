@@ -56,6 +56,9 @@
   "functions": {
     "api/chat.js": {
       "maxDuration": 30
+    },
+    "api/reclamo.js": {
+      "maxDuration": 15
     }
   },
   "headers": [

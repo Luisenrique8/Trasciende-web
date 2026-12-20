@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Libro de Reclamaciones | Trasciende Technology</title>
+<meta name="description" content="Libro de Reclamaciones virtual de Trasciende Technology S.R.L. (RUC 20616343247). Registra tu reclamo o queja.">
+<link rel="canonical" href="https://www.trasciendetechnology.com/libro-de-reclamaciones/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="Trasciende Technology">
+<meta property="og:title" content="Libro de Reclamaciones | Trasciende Technology">
+<meta property="og:description" content="Libro de Reclamaciones virtual de Trasciende Technology S.R.L. (RUC 20616343247). Registra tu reclamo o queja.">
+<meta property="og:url" content="https://www.trasciendetechnology.com/libro-de-reclamaciones/">
+<meta property="og:image" content="https://www.trasciendetechnology.com/img/og/inicio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="../sitio.css">
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<header class="cab">
+<nav class="nav" aria-label="Principal">
+  <a class="marca" href="/" aria-label="Trasciende Technology, inicio">
+    <img class="marca-logo" src="/img/logo-trasciende-b.svg" width="148" height="35" alt="">
+  </a>
+  <button class="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu" onclick="menuToggle()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <div class="menu" id="menu">
+    <a href="/#servicios">Servicios</a>
+    <a href="/#proyectos">Proyectos</a>
+    <a href="/#nosotros">Nosotros</a>
+    <a href="/#preguntas">Preguntas</a>
+    <a class="enlace-nav" href="/#contacto">Cotiza gratis</a>
+  </div>
+</nav>
+</header>
+
+<main id="principal">
+<article class="legal libro">
+  <a class="volver enlace" href="/">Volver al inicio</a>
+  <h1>Libro de Reclamaciones</h1>
+  <p class="fecha">Conforme al Código de Protección y Defensa del Consumidor (Ley N.° 29571)</p>
+
+  <div class="lr-prov">
+    <p><strong>Trasciende Technology S.R.L.</strong></p>
+    <p>RUC 20616343247 · Cajamarca, Perú</p>
+    <p>Correo: <a href="mailto:luis.carranza@trasciendetechnology.com">luis.carranza@trasciendetechnology.com</a></p>
+  </div>
+
+  <p><strong>Reclamo:</strong> disconformidad con los productos o servicios contratados. <strong>Queja:</strong> disconformidad no relacionada con los productos o servicios, o malestar por la atención recibida.</p>
+
+  <form id="lr-form" class="lr-form" novalidate>
+    <h2>1. Tus datos</h2>
+    <label>Nombre completo<input name="nombre" required maxlength="120" autocomplete="name"></label>
+    <div class="lr-fila">
+      <label>Documento<select name="tipoDoc" required><option>DNI</option><option>CE</option><option>Pasaporte</option><option>RUC</option></select></label>
+      <label>Número<input name="numDoc" required maxlength="15" inputmode="numeric"></label>
+    </div>
+    <label>Domicilio<input name="domicilio" required maxlength="200" autocomplete="street-address"></label>
+    <div class="lr-fila">
+      <label>Teléfono<input name="telefono" required maxlength="20" inputmode="tel" autocomplete="tel"></label>
+      <label>Correo<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    </div>
+    <label class="lr-check"><input type="checkbox" name="menor"> Soy menor de edad</label>
+    <label id="lr-apoderado" hidden>Nombre del padre, madre o apoderado<input name="apoderado" maxlength="120"></label>
+
+    <h2>2. Lo que contrataste</h2>
+    <div class="lr-fila">
+      <label>Tipo<select name="bien" required><option>Servicio</option><option>Producto</option></select></label>
+      <label>Monto reclamado (S/, opcional)<input name="monto" maxlength="20" inputmode="decimal"></label>
+    </div>
+    <label>Descripción<input name="descripcionBien" required maxlength="300" placeholder="Por ejemplo: página web para mi negocio"></label>
+
+    <h2>3. Tu reclamo o queja</h2>
+    <label>Tipo<select name="tipo" required><option>Reclamo</option><option>Queja</option></select></label>
+    <label>Detalle<textarea name="detalle" required maxlength="2000" rows="5"></textarea></label>
+    <label>Pedido (qué solución esperas)<textarea name="pedido" required maxlength="1000" rows="3"></textarea></label>
+    <input class="lr-trampa" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label class="lr-check"><input type="checkbox" name="acepto" required> Declaro que los datos son verdaderos y acepto que se traten para atender este reclamo, según la <a href="/privacidad/">Política de privacidad</a>.</label>
+    <p class="lr-nota">Te responderemos en un plazo no mayor a 15 días hábiles. La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+    <p class="lr-error" id="lr-error" role="alert"></p>
+    <button class="boton" type="submit">Enviar hoja de reclamación</button>
+  </form>
+
+  <div id="lr-hecho" class="lr-hecho" hidden>
+    <h2 id="lr-titulo">Hoja registrada</h2>
+    <p id="lr-msg"></p>
+    <pre id="lr-texto"></pre>
+    <p><button class="boton" type="button" onclick="window.print()">Imprimir o guardar en PDF</button> <a id="lr-mail" class="enlace" hidden>Enviar por correo</a></p>
+  </div>
+</article>
+<style>
+.libro .lr-prov{margin-top:var(--space-lg);padding:var(--space-md);border:1px solid var(--color-rule);border-radius:var(--radius-card)}
+.libro .lr-prov p{margin:0}
+.lr-form label{display:block;margin-top:var(--space-sm);font-weight:600;color:var(--color-ink);font-size:var(--text-sm)}
+.lr-form input:not([type=checkbox]),.lr-form select,.lr-form textarea{display:block;width:100%;margin-top:4px;min-height:46px;padding:10px 12px;border:1px solid var(--color-rule);border-radius:10px;background:#fff;color:var(--color-ink);font:inherit;font-weight:400;font-size:var(--text-md)}
+.lr-form textarea{resize:vertical}
+.lr-form :focus-visible{outline:3px solid var(--color-focus);outline-offset:1px}
+.lr-fila{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm)}
+@media(max-width:560px){.lr-fila{grid-template-columns:1fr}}
+.lr-check{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;color:var(--color-muted)!important}
+.lr-check input{margin-top:4px;width:18px;height:18px;flex:none}
+.lr-trampa{position:absolute;left:-9999px;width:1px;height:1px}
+.lr-nota{font-size:var(--text-sm)!important}
+.lr-error{color:var(--color-error)!important;font-weight:600;min-height:1.2em}
+.lr-form .boton{margin-top:var(--space-sm)}
+.lr-hecho pre{white-space:pre-wrap;font:14px/1.55 Manrope,system-ui,sans-serif;background:#fff;border:1px solid var(--color-rule);border-radius:var(--radius-card);padding:var(--space-md);margin-top:var(--space-md)}
+@media print{.cab,.pie,.volver,.lr-hecho .boton,#lr-mail,.arcade{display:none!important}}
+</style>
+<script>
+(function(){
+  var f=document.getElementById('lr-form'), err=document.getElementById('lr-error');
+  f.menor.addEventListener('change',function(){var a=document.getElementById('lr-apoderado');a.hidden=!f.menor.checked;a.querySelector('input').required=f.menor.checked;});
+  f.addEventListener('submit',async function(e){
+    e.preventDefault(); err.textContent='';
+    if(!f.checkValidity()){err.textContent='Revisa los campos obligatorios y marca la casilla de aceptación.';f.reportValidity();return;}
+    var d={};['nombre','tipoDoc','numDoc','domicilio','telefono','email','apoderado','bien','monto','descripcionBien','tipo','detalle','pedido','web'].forEach(function(k){d[k]=f[k].value;});
+    d.menor=f.menor.checked; d.acepto=f.acepto.checked;
+    var b=f.querySelector('button[type=submit]'); b.disabled=true; b.textContent='Enviando…';
+    var r=null,j={};
+    try{r=await fetch('/api/reclamo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});j=await r.json();}catch(x){}
+    b.disabled=false; b.textContent='Enviar hoja de reclamación';
+    if(r&&r.ok&&j.ok){mostrar(j,'Tu '+d.tipo.toLowerCase()+' fue registrado con el código '+j.codigo+'. Te enviamos una copia a '+d.email+'. Guarda este código.',false);return;}
+    if(j&&j.texto){mostrar(j,'Tu hoja tiene el código '+j.codigo+', pero no pudimos enviarla automáticamente. Envíala por correo con el botón de abajo y guarda una copia.',true);return;}
+    err.textContent=(r&&r.status===429)?'Enviaste varias hojas seguidas. Inténtalo más tarde.':'No pudimos enviar la hoja. Revisa los datos o escríbenos a luis.carranza@trasciendetechnology.com.';
+  });
+  function mostrar(j,msg,conMail){
+    f.hidden=true; var h=document.getElementById('lr-hecho'); h.hidden=false;
+    document.getElementById('lr-msg').textContent=msg; document.getElementById('lr-texto').textContent=j.texto;
+    var m=document.getElementById('lr-mail');
+    if(conMail){m.hidden=false;m.href='mailto:luis.carranza@trasciendetechnology.com?subject='+encodeURIComponent('Libro de Reclamaciones '+j.codigo)+'&body='+encodeURIComponent(j.texto);}
+    h.scrollIntoView({behavior:'smooth'});
+  }
+})();
+</script>
+
+</main>
+
+<footer class="pie">
+<div class="cont">
+  <div class="pie-cols">
+    <div>
+      <b>Servicios</b>
+      <ul>
+        <li><a href="/servicios/paginas-web/">Páginas web</a></li>
+        <li><a href="/servicios/apps-y-plataformas/">Apps y plataformas</a></li>
+        <li><a href="/servicios/publicacion-en-tiendas/">Publicación en tiendas</a></li>
+      </ul>
+    </div>
+    <div>
+      <b>Empresa</b>
+      <ul>
+        <li><a href="/#nosotros">Quiénes somos</a></li>
+        <li><a href="/#proyectos">Proyectos</a></li>
+        <li><a href="https://play.google.com/store/apps/developer?id=Trasciende+Technology" target="_blank" rel="noopener">Nuestras apps en Google Play</a></li>
+        <li><a href="/#preguntas">Preguntas frecuentes</a></li>
+        <li><a href="/juego/">Minijuego Trasciende Defense</a></li>
+      </ul>
+    </div>
+    <div>
+      <b>Legal</b>
+      <ul>
+        <li><a href="/privacidad/">Política de privacidad</a></li>
+        <li><a href="/terminos/">Términos y condiciones</a></li>
+        <li><a href="/libro-de-reclamaciones/">Libro de Reclamaciones</a></li>
+      </ul>
+    </div>
+    <div>
+      <b>Contacto</b>
+      <ul>
+        <li><a href="https://wa.me/51971980366" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:luis.carranza@trasciendetechnology.com">Correo</a></li>
+        <li><a href="https://cedelo.pe" target="_blank" rel="noopener">Cédelo pe</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie-bottom">
+    <span class="pie-legal"><span>Trasciende Technology S.R.L.</span> <span>RUC 20616343247</span> <span>Cajamarca, Perú</span></span>
+    <span>Creadores de <a href="https://cedelo.pe" target="_blank" rel="noopener">Cédelo pe</a></span>
+  </div>
+</div>
+</footer>
+
+<script>
+function menuToggle(){
+  const m=document.getElementById('menu'), b=document.querySelector('.menu-btn');
+  const abierto=m.classList.toggle('abierto'); b.setAttribute('aria-expanded', abierto);
+}
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('menu').classList.remove('abierto');document.querySelector('.menu-btn').setAttribute('aria-expanded','false');}));
+
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
