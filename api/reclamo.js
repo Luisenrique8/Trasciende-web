@@ -3,11 +3,12 @@
 // Envía con Resend si existe RESEND_API_KEY (el dominio debe estar verificado en Resend). No guarda nada en el servidor.
 const LIMITE = 5;                    // hojas por IP...
 const VENTANA_MS = 60 * 60 * 1000;   // ...cada hora
-const PARA = process.env.RECLAMOS_PARA || "luis.carranza@trasciendetechnology.com";
-const DE = process.env.RECLAMOS_DE || "Libro de Reclamaciones Trasciende <reclamos@trasciendetechnology.com>";
+const PARA = process.env.RECLAMOS_PARA || "lecarranza@trasciendetech.com";
+const DE = process.env.RECLAMOS_DE || "Libro de Reclamaciones Trasciende <reclamos@trasciendetech.com>";
 
 const ORIGENES = [
   /^https:\/\/trasciende-web(-[a-z0-9-]+)?\.vercel\.app$/,
+  /^https:\/\/(www\.)?trasciendetech\.com$/,
   /^https:\/\/(www\.)?trasciendetechnology\.com$/,
   /^http:\/\/localhost(:\d+)?$/,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,

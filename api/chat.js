@@ -16,6 +16,7 @@ const VENTANA_MS = 10 * 60 * 1000; // ...cada 10 minutos
 const ORIGENES = [
   /^https:\/\/trasciende-web(-[a-z0-9-]+)?\.vercel\.app$/,
   /^https:\/\/(www\.)?trasciendetechnology\.pe$/,
+  /^https:\/\/(www\.)?trasciendetech\.com$/,
   /^https:\/\/(www\.)?trasciendetechnology\.com$/,
   /^http:\/\/localhost(:\d+)?$/,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,

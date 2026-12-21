@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.trasciendetechnology.com/sitemap.xml
+Sitemap: https://www.trasciendetech.com/sitemap.xml

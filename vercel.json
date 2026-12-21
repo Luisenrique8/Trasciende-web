@@ -8,7 +8,7 @@
           "value": "trasciende-web.vercel.app"
         }
       ],
-      "destination": "https://www.trasciendetechnology.com/",
+      "destination": "https://www.trasciendetech.com/",
       "permanent": true
     },
     {
@@ -19,7 +19,29 @@
           "value": "trasciende-web.vercel.app"
         }
       ],
-      "destination": "https://www.trasciendetechnology.com/:path*",
+      "destination": "https://www.trasciendetech.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "trasciendetechnology.com"
+        }
+      ],
+      "destination": "https://www.trasciendetech.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.trasciendetechnology.com"
+        }
+      ],
+      "destination": "https://www.trasciendetech.com/:path*",
       "permanent": true
     },
     {

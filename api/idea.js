@@ -1,10 +1,11 @@
 // Función serverless (Vercel): formulario "Envía tu idea por correo" de la web.
 // Envía la idea a Trasciende con Resend si existe RESEND_API_KEY. No guarda nada en el servidor.
-const PARA = process.env.IDEAS_PARA || "luis.carranza@trasciendetechnology.com";
-const DE = process.env.IDEAS_DE || "Web Trasciende <web@trasciendetechnology.com>";
+const PARA = process.env.IDEAS_PARA || "lecarranza@trasciendetech.com";
+const DE = process.env.IDEAS_DE || "Web Trasciende <web@trasciendetech.com>";
 const LIMITE = 5, VENTANA_MS = 60 * 60 * 1000;
 const ORIGENES = [
   /^https:\/\/trasciende-web(-[a-z0-9-]+)?\.vercel\.app$/,
+  /^https:\/\/(www\.)?trasciendetech\.com$/,
   /^https:\/\/(www\.)?trasciendetechnology\.com$/,
   /^http:\/\/localhost(:\d+)?$/,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
@@ -24,7 +25,7 @@ export function validar(b) {
   return d;
 }
 export function textoIdea(d) {
-  return "Nueva idea desde trasciendetechnology.com\n\nNombre: " + d.nombre + "\nCorreo: " + (d.email || "No indicó") + "\n\nIdea:\n" + d.idea;
+  return "Nueva idea desde trasciendetech.com\n\nNombre: " + d.nombre + "\nCorreo: " + (d.email || "No indicó") + "\n\nIdea:\n" + d.idea;
 }
 export default async function handler(req, res) {
   const origen = req.headers.origin || "";
