@@ -20,12 +20,14 @@ export function validar(b) {
   if (!b || typeof b !== "object") return null;
   const s = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
   const d = { nombre: s(b.nombre, 100), email: s(b.email, 120), idea: s(b.idea, 2000) };
-  if (!d.nombre || !d.idea) return null;
-  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return null;
+  if (!d.nombre || !d.idea || !d.email) return null;
+  // El campo "email" acepta un correo o un número de WhatsApp (9 dígitos o más)
+  d.esCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
+  if (!d.esCorreo && d.email.replace(/[^0-9]/g, "").length < 9) return null;
   return d;
 }
 export function textoIdea(d) {
-  return "Nueva idea desde trasciendetech.com\n\nNombre: " + d.nombre + "\nCorreo: " + (d.email || "No indicó") + "\n\nIdea:\n" + d.idea;
+  return "Nueva idea desde trasciendetech.com\n\nNombre: " + d.nombre + "\nContacto (correo o WhatsApp): " + d.email + "\n\nIdea:\n" + d.idea;
 }
 export default async function handler(req, res) {
   const origen = req.headers.origin || "";
@@ -48,7 +50,7 @@ export default async function handler(req, res) {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + process.env.RESEND_API_KEY },
-      body: JSON.stringify(Object.assign({ from: DE, to: [PARA], subject: "Nueva idea de " + d.nombre, text: texto }, d.email ? { reply_to: d.email } : {})),
+      body: JSON.stringify(Object.assign({ from: DE, to: [PARA], subject: "Nueva idea de " + d.nombre, text: texto }, d.esCorreo ? { reply_to: d.email } : {})),
     });
     if (!r.ok) { const e = new Error("correo"); e.status = r.status; throw e; }
     return res.status(200).json({ ok: true });

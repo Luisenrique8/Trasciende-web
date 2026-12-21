@@ -286,3 +286,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .cotiza-nota{margin:var(--space-sm) 0 0;font-size:var(--text-xs);color:var(--color-muted)}
 .cotiza-nota a{color:var(--color-ink)}
 .lr-trampa{position:absolute;left:-9999px;width:1px;height:1px}
+
+/* Vitrina de la portada: pantallas reales de nuestras apps */
+.vitrina{margin:var(--space-2xl) auto 0;max-width:980px}
+.vitrina-tels{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,3vw,32px)}
+.tel{width:min(230px,29%);aspect-ratio:9/18.5;background:var(--color-ink);padding:clamp(4px,.8vw,8px);border-radius:clamp(18px,3vw,34px);box-shadow:0 24px 48px -24px rgba(11,26,63,.45);transform:translateY(24px)}
+.tel-centro{width:min(260px,33%);transform:none}
+.tel img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center;border-radius:clamp(14px,2.4vw,26px);background:var(--color-paper-2)}
+.vitrina figcaption{margin-top:calc(var(--space-xl) + 24px);font-size:var(--text-sm);color:var(--color-muted)}
+/* Tarjetas de proyectos con captura real */
+.tarjeta-img.captura{align-items:flex-start;overflow:hidden;padding-top:var(--space-lg)}
+.tarjeta-img.captura img{width:46%;height:auto;display:block;border:clamp(4px,.6vw,7px) solid var(--color-ink);border-bottom:0;border-radius:22px 22px 0 0;box-shadow:0 16px 32px -20px rgba(11,26,63,.5)}
+/* Galería corta: 3 fotos */
+.fotos.galeria.galeria-3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px}
+@media(max-width:760px){.fotos.galeria.galeria-3{grid-template-columns:minmax(0,1fr);max-width:520px}}
